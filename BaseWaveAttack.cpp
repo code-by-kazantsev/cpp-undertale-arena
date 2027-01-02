@@ -33,7 +33,7 @@ unique_ptr<Attack> BaseWaveAttack::update(int px, int py) {
 }
 
 void BaseWaveAttack::render(string& frame, int row, int col, int px, int py, bool& drawn) const {
-		if (isOnWaveLine(row, col) && !isInGap(row, col)) { frame += visualSymbol; drawn = true; }
+	if (isOnWaveLine(row, col) && !isInGap(row, col)) { frame += visualSymbol; drawn = true; }
 }
 
 void BaseWaveAttack::reset() { Attack::reset(); hasDamagedPlayerThisPass = false; }

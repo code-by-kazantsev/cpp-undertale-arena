@@ -141,8 +141,8 @@ std::unique_ptr<Attack> ProjectileAttack::update(int px, int py) {
 
 	if (!isResolved) {
 		if (stateTimer == 0) { projX = 2; projY = 2; speedX = 1; speedY = 1; }
-		
-		stateTimer++; projX += speedX; projY += speedY;
+		else {projX += speedX; projY += speedY;}
+		stateTimer++;
 	}
 
 	int dx = std::abs(px - projX), dy = std::abs(py - projY);
