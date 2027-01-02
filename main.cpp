@@ -1,6 +1,7 @@
 ﻿#pragma execution_character_set("utf-8")
 
 #include "Attack.h"
+#include "AttackManager.h"
 #include "WarningAttack.h"
 #include "ExplosiveAttack.h"
 #include "BaseWaveAttack.h"
@@ -17,41 +18,6 @@
 #include <cmath>
 
 using namespace std;
-
-// === МЕНЕДЖЕР ===
-class AttackManager {
-	vector<unique_ptr<Attack>> attacks;
-public:
-	void spawn(unique_ptr<Attack> attack) {
-		attack->isActive = true;
-		attacks.push_back(move(attack));
-	}
-
-	void updateAll(int px, int py) {
-		for (auto& a : attacks) {
-			if (a && a->isAlive()) {
-				unique_ptr<Attack> spawned = a->update(px, py);
-				if (spawned) { spawned->isActive = true; attacks.push_back(move(spawned)); }
-			}
-		}
-		for (auto& a : attacks) { if (a && !a->isAlive()) { a->reset(); } }
-	}
-
-	void render(string& frame, int row, int col, int px, int py, bool& drawn) const {
-		for (auto& a : attacks) {
-			if (a && a->isAlive()) {
-				a->render(frame, row, col, px, py, drawn);
-				if (drawn) break;
-			}
-		}
-	}
-
-	int activeCount() const {
-		int c = 0;
-		for (auto& a : attacks) if (a && a->isActive) c++;
-		return c;
-	}
-};
 
 // === ФУНКЦИИ ===
 void idiCursorVNachalo() {
